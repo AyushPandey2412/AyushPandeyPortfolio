@@ -319,7 +319,7 @@ export default function Navbar({ scrollToSection }) {
 
   return (
     <>
-      <nav className={`fixed top-0 left-0 right-0 z-[50] transition-all duration-300 ${
+      <nav className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         scrolled ? 'shadow-xl backdrop-blur-md' : 'shadow-lg'
       }`} style={{ 
         backgroundColor: scrolled ? 'rgba(10, 25, 47, 0.95)' : '#0A192F'
@@ -378,99 +378,102 @@ export default function Navbar({ scrollToSection }) {
         </div>
       </nav>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu Portal */}
       {isMobileMenuOpen && (
-        <div 
-          className="fixed inset-0 z-[60] md:hidden bg-black bg-opacity-60"
-          onClick={() => setIsMobileMenuOpen(false)}
-        />
-      )}
-
-      {/* Enhanced Mobile Menu Sidebar - Reduced Height */}
-      <div className={`fixed top-0 right-0 h-auto max-h-screen w-64 z-[70] transform transition-all duration-500 ease-in-out md:hidden border-l-2 border-teal-400/30 shadow-2xl ${
-        isMobileMenuOpen ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
-      }`} style={{ 
-        backgroundColor: '#112240',
-        boxShadow: '-10px 0 30px rgba(0, 0, 0, 0.5)'
-      }}>
-        <div className="flex flex-col">
-          {/* Mobile menu header with close button */}
-          <div className="pt-16 px-6 pb-4 relative">
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="text-base font-mono text-teal-400 mb-2">Navigation</div>
-                <div className="w-8 h-0.5 bg-teal-400"></div>
-              </div>
-              <button
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="text-gray-400 hover:text-teal-400 transition-all duration-300 p-1.5 rounded-md hover:bg-teal-400/10 hover:scale-110 transform"
-              >
-                <X size={18} />
-              </button>
-            </div>
-          </div>
-
-          {/* Navigation items */}
-          <div className="flex flex-col space-y-3 px-6">
-            {navItems.map((item, index) => (
-              <button 
-                key={item.id}
-                onClick={() => handleMobileNavClick(item.id)} 
-                className="text-left text-gray-300 hover:text-teal-400 transition-all duration-300 font-mono text-sm cursor-pointer py-2 hover:translate-x-2 transform border-b border-gray-800 hover:border-teal-400/30 group"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
+        <div className="fixed inset-0 z-50 md:hidden">
+          {/* Overlay */}
+          <div 
+            className="absolute inset-0 bg-black bg-opacity-60"
+            onClick={() => setIsMobileMenuOpen(false)}
+          />
+          
+          {/* Mobile Menu Sidebar */}
+          <div className={`absolute top-0 right-0 h-auto max-h-screen w-64 transform transition-all duration-500 ease-in-out border-l-2 border-teal-400/30 shadow-2xl ${
+            isMobileMenuOpen ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
+          }`} style={{ 
+            backgroundColor: '#112240',
+            boxShadow: '-10px 0 30px rgba(0, 0, 0, 0.5)'
+          }}>
+            <div className="flex flex-col">
+              {/* Mobile menu header with close button */}
+              <div className="pt-16 px-6 pb-4 relative">
                 <div className="flex items-center justify-between">
-                  <span>
-                    <span className="text-teal-400">{item.number}.</span> {item.label}
-                  </span>
-                  <span className="text-xs text-gray-500 group-hover:text-teal-400 transition-colors">→</span>
+                  <div>
+                    <div className="text-base font-mono text-teal-400 mb-2">Navigation</div>
+                    <div className="w-8 h-0.5 bg-teal-400"></div>
+                  </div>
+                  <button
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="text-gray-400 hover:text-teal-400 transition-all duration-300 p-1.5 rounded-md hover:bg-teal-400/10 hover:scale-110 transform"
+                  >
+                    <X size={18} />
+                  </button>
                 </div>
-              </button>
-            ))}
-            
-            {/* Mobile Resume Download Button */}
-            <button 
-              onClick={() => {
-                downloadResume();
-                setIsMobileMenuOpen(false);
-              }}
-              className="flex items-center justify-center gap-2 border border-teal-400 text-teal-400 px-4 py-2.5 rounded font-mono text-sm hover:bg-teal-400 hover:text-slate-900 transition-all duration-300 text-center mt-4 hover:scale-105 transform hover:shadow-lg hover:shadow-teal-400/20"
-            >
-              <Download size={16} />
-              Download Resume
-            </button>
-          </div>
+              </div>
 
-          {/* Social links in mobile menu */}
-          <div className="px-6 py-6">
-            <div className="text-xs font-mono text-gray-400 mb-3">Connect with me</div>
-            <div className="flex justify-center space-x-5">
-              <a 
-                href="https://github.com/ayushpandey" 
-                className="text-gray-400 hover:text-teal-400 transition-all duration-300 p-2 rounded-md hover:bg-teal-400/10 hover:scale-110 transform"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Github size={18} />
-              </a>
-              <a 
-                href="https://linkedin.com/in/ayushpandey" 
-                className="text-gray-400 hover:text-teal-400 transition-all duration-300 p-2 rounded-md hover:bg-teal-400/10 hover:scale-110 transform"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Linkedin size={18} />
-              </a>
-              <a 
-                href="mailto:ayush@example.com" 
-                className="text-gray-400 hover:text-teal-400 transition-all duration-300 p-2 rounded-md hover:bg-teal-400/10 hover:scale-110 transform"
-              >
-                <Mail size={18} />
-              </a>
+              {/* Navigation items */}
+              <div className="flex flex-col space-y-3 px-6">
+                {navItems.map((item, index) => (
+                  <button 
+                    key={item.id}
+                    onClick={() => handleMobileNavClick(item.id)} 
+                    className="text-left text-gray-300 hover:text-teal-400 transition-all duration-300 font-mono text-sm cursor-pointer py-2 hover:translate-x-2 transform border-b border-gray-800 hover:border-teal-400/30 group"
+                    style={{ animationDelay: `${index * 100}ms` }}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span>
+                        <span className="text-teal-400">{item.number}.</span> {item.label}
+                      </span>
+                      <span className="text-xs text-gray-500 group-hover:text-teal-400 transition-colors">→</span>
+                    </div>
+                  </button>
+                ))}
+                
+                {/* Mobile Resume Download Button */}
+                <button 
+                  onClick={() => {
+                    downloadResume();
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="flex items-center justify-center gap-2 border border-teal-400 text-teal-400 px-4 py-2.5 rounded font-mono text-sm hover:bg-teal-400 hover:text-slate-900 transition-all duration-300 text-center mt-4 hover:scale-105 transform hover:shadow-lg hover:shadow-teal-400/20"
+                >
+                  <Download size={16} />
+                  Download Resume
+                </button>
+              </div>
+
+              {/* Social links in mobile menu */}
+              <div className="px-6 py-6">
+                <div className="text-xs font-mono text-gray-400 mb-3">Connect with me</div>
+                <div className="flex justify-center space-x-5">
+                  <a 
+                    href="https://github.com/ayushpandey" 
+                    className="text-gray-400 hover:text-teal-400 transition-all duration-300 p-2 rounded-md hover:bg-teal-400/10 hover:scale-110 transform"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Github size={18} />
+                  </a>
+                  <a 
+                    href="https://linkedin.com/in/ayushpandey" 
+                    className="text-gray-400 hover:text-teal-400 transition-all duration-300 p-2 rounded-md hover:bg-teal-400/10 hover:scale-110 transform"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Linkedin size={18} />
+                  </a>
+                  <a 
+                    href="mailto:ayush@example.com" 
+                    className="text-gray-400 hover:text-teal-400 transition-all duration-300 p-2 rounded-md hover:bg-teal-400/10 hover:scale-110 transform"
+                  >
+                    <Mail size={18} />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
     </>
   );
 }
