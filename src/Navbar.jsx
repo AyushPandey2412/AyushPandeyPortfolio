@@ -389,7 +389,7 @@ export default function Navbar({ scrollToSection }) {
       {/* Enhanced Mobile Menu Sidebar - Reduced Height */}
       <div className={`fixed top-0 right-0 h-auto max-h-screen w-64 z-50 transform transition-all duration-500 ease-in-out md:hidden border-l border-gray-700 shadow-2xl ${
         isMobileMenuOpen ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
-      }`} style={{ backgroundColor: 'rgba(10, 25, 47, 0.98)' }}>
+      }`} style={{ backgroundColor: '#0A192F' }}>
         <div className="flex flex-col">
           {/* Mobile menu header with close button */}
           <div className="pt-16 px-6 pb-4 relative">
