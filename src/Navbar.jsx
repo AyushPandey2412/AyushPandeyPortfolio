@@ -143,7 +143,7 @@ export default function Navbar({ scrollToSection }) {
   // Download your resume file
   const downloadResume = () => {
     const link = document.createElement('a');
-    link.href = '/Ayush_Pandey_ResumePP.pdf'; // Your resume file in public folder
+    link.href = '/Ayush_Pandey_Resume.pdf'; // Your resume file in public folder
     link.download = 'Ayush_Resume.pdf'; // Name when downloaded
     document.body.appendChild(link);
     link.click();
