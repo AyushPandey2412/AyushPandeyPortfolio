@@ -319,7 +319,7 @@ export default function Navbar({ scrollToSection }) {
 
   return (
     <>
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      <nav className={`fixed top-0 left-0 right-0 z-[50] transition-all duration-300 ${
         scrolled ? 'shadow-xl backdrop-blur-md' : 'shadow-lg'
       }`} style={{ 
         backgroundColor: scrolled ? 'rgba(10, 25, 47, 0.95)' : '#0A192F'
@@ -381,13 +381,13 @@ export default function Navbar({ scrollToSection }) {
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
         <div 
-          className="fixed inset-0 z-40 md:hidden bg-black bg-opacity-60"
+          className="fixed inset-0 z-[60] md:hidden bg-black bg-opacity-60"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}
 
       {/* Enhanced Mobile Menu Sidebar - Reduced Height */}
-      <div className={`fixed top-0 right-0 h-auto max-h-screen w-64 z-50 transform transition-all duration-500 ease-in-out md:hidden border-l-2 border-teal-400/30 shadow-2xl ${
+      <div className={`fixed top-0 right-0 h-auto max-h-screen w-64 z-[70] transform transition-all duration-500 ease-in-out md:hidden border-l-2 border-teal-400/30 shadow-2xl ${
         isMobileMenuOpen ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
       }`} style={{ 
         backgroundColor: '#112240',
