@@ -381,15 +381,18 @@ export default function Navbar({ scrollToSection }) {
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
         <div 
-          className="fixed inset-0 z-30 md:hidden bg-black bg-opacity-50 backdrop-blur-sm"
+          className="fixed inset-0 z-40 md:hidden bg-black bg-opacity-60"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}
 
       {/* Enhanced Mobile Menu Sidebar - Reduced Height */}
-      <div className={`fixed top-0 right-0 h-auto max-h-screen w-64 z-50 transform transition-all duration-500 ease-in-out md:hidden border-l border-gray-700 shadow-2xl ${
+      <div className={`fixed top-0 right-0 h-auto max-h-screen w-64 z-50 transform transition-all duration-500 ease-in-out md:hidden border-l-2 border-teal-400/30 shadow-2xl ${
         isMobileMenuOpen ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
-      }`} style={{ backgroundColor: '#0A192F' }}>
+      }`} style={{ 
+        backgroundColor: '#112240',
+        boxShadow: '-10px 0 30px rgba(0, 0, 0, 0.5)'
+      }}>
         <div className="flex flex-col">
           {/* Mobile menu header with close button */}
           <div className="pt-16 px-6 pb-4 relative">
